@@ -6,7 +6,6 @@
 //     Padding(16) > Column
 //       Text('Average: …'), SizedBox(height: 16),
 //       Expanded > LayoutBuilder > (width > 600 ? Row : Column) of ResultCard
-// Lab L2 · result cards that fit portrait and landscape.
 import 'package:flutter/material.dart';
 
 import 'grade.dart';
@@ -53,6 +52,7 @@ class GradePage extends StatelessWidget {
                 builder: (context, box) {
                   if (box.maxWidth > breakpoint) {
                     return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         for (final s in items)
                           Expanded(child: ResultCard(student: s)),
@@ -60,9 +60,7 @@ class GradePage extends StatelessWidget {
                     );
                   }
                   return Column(
-                    children: [
-                      for (final s in items) ResultCard(student: s),
-                    ],
+                    children: [for (final s in items) ResultCard(student: s)],
                   );
                 },
               ),
@@ -91,6 +89,7 @@ class ResultCard extends StatelessWidget {
             const SizedBox(width: 16),
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min, 
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(student.displayName),
